@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, APP_INITIALIZER } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptorsFromDi, HTTP_INTERCEPTORS } from '@angular/common/http';
 import {
@@ -13,6 +13,10 @@ import {
 
 import { routes } from './app.routes';
 import { MSALInstanceFactory, MSALGuardConfigFactory, MSALInterceptorConfigFactory } from './auth-config';
+
+export function MSALServiceFactory(msalService: MsalService) {
+  return () => msalService.initialize();
+}
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -38,6 +42,12 @@ export const appConfig: ApplicationConfig = {
     },
     MsalService,
     MsalGuard,
-    MsalBroadcastService
+    MsalBroadcastService,
+    {
+      provide: APP_INITIALIZER,
+      useFactory: MSALServiceFactory,
+      deps: [MsalService],
+      multi: true
+    }
   ]
 };

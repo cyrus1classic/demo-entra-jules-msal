@@ -11,7 +11,8 @@ describe('App', () => {
         getAllAccounts: () => []
       },
       loginRedirect: () => {},
-      logoutRedirect: () => {}
+      logoutRedirect: () => {},
+      initialize: () => of(void 0)
     };
 
     const msalBroadcastServiceMock = {
